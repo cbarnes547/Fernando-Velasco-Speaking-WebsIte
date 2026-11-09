@@ -6,6 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fernando Velasco | Keynote Speaker</title>
 
+<!-- Link preview (shows when the site is shared) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fernando Velasco">
+<meta property="og:title" content="Fernando Velasco | Keynote Speaker">
+<meta property="og:description" content="Fernando Velasco helps leaders, athletes, and organizations break through the pressure to perform and achieve excellence without losing themselves.">
+<meta property="og:image" content="https://fernandovelasco.org/assets/images/uga-audience.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1333">
+<meta property="og:image:alt" content="Fernando Velasco speaking to an audience">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandovelasco.org/assets/images/uga-audience.jpg">
+
 <!-- Google Fonts: Inter for body text, Montserrat (heavy weights) for headings -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
@@ -31,7 +43,7 @@
 
   /* 1. HERO: full-bleed stage photo */
   .hero{min-height:84vh;display:flex;align-items:center;text-align:left;padding:90px 0;
-    background:linear-gradient(90deg,#0B1020 0%,#0B1020 30%,rgba(11,16,32,.6) 50%,rgba(11,16,32,0) 72%),url('assets/images/uga-audience.jpg') right top/auto 100% no-repeat,#0B1020}
+    background:linear-gradient(90deg,#0B1020 0%,#0B1020 30%,rgba(11,16,32,.6) 50%,rgba(11,16,32,0) 72%),url('assets/images/uga-audience.jpg') right 45%/cover no-repeat,#0B1020}
   .hero .wrap{width:100%;max-width:1240px}
   .hero h1{max-width:16ch;margin-inline:0;font-size:clamp(2.4rem,5vw,4.2rem)}
   .hero .wrap>p{margin-left:0;margin-right:0;max-width:34ch;font-size:1.2rem}
@@ -112,6 +124,21 @@
     .hero h1{margin-inline:auto}.hero .wrap>p{margin-left:auto;margin-right:auto}.hero .cta{justify-content:center}
     .video-grid{grid-template-columns:1fr}
   }
+
+  /* ===== NEWSLETTER POP-UP ===== */
+  .nl-pop{position:fixed;inset:0;background:rgba(5,8,18,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:300}
+  .nl-pop.on{display:flex;animation:nlfade .35s ease}
+  .nl-card{position:relative;background:var(--card);border:1px solid rgba(226,192,103,.35);border-radius:14px;max-width:440px;width:100%;padding:40px 32px 32px;box-shadow:0 24px 60px rgba(0,0,0,.5);color:var(--white);text-align:center}
+  .nl-card h2{font:900 1.7rem/1.15 Montserrat,sans-serif;margin:0 0 12px}
+  .nl-card p{margin:0 0 22px;opacity:.85;line-height:1.55}
+  .nl-card input[type=text],.nl-card input[type=email]{display:block;width:100%;box-sizing:border-box;padding:13px 14px;margin:0 0 12px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#0f1626;color:#fff;font:inherit}
+  .nl-card input:focus{outline:2px solid var(--teal-lt);outline-offset:1px}
+  .nl-card button.nl-go{width:100%;padding:14px;margin-top:4px;font:800 .9rem Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em;border-radius:6px;border:1px solid var(--gold-border);background:var(--gold-grad);color:#0B1020;cursor:pointer}
+  .nl-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;opacity:.7}
+  .nl-x:hover{opacity:1}
+  .nl-trap{position:absolute;left:-5000px}
+  @keyframes nlfade{from{opacity:0}to{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.nl-pop.on{animation:none}}
 
 </style>
 </head>
@@ -244,6 +271,7 @@
 <!-- ============ 3. THE PROBLEM ============ -->
 <section class="b light"><div class="wrap fade" style="max-width:820px">
   <h2>Why do high performers put on the mask?</h2>
+  <p style="font-size:1.15rem;line-height:1.8">Fernando knows the mask from the inside. He wore it through nine NFL seasons and through his own mental health journey.</p>
   <p class="three">Pressure. Performance. Expectations.</p>
   <p style="font-size:1.15rem;line-height:1.8">Over time, they teach people to hide what they are carrying, avoid asking for help, and tie who they are to what they produce. It shows up in trust, communication, leadership, and eventually, performance.</p>
   <p class="kt-callout">This is not about performing less. It is about performing without losing yourself.</p>
@@ -252,7 +280,7 @@
 
 <!-- ============ 4. THE SOLUTION ============ -->
 <section class="b dark"><div class="wrap fade center">
-  <h2>The M.A.S.K.™ Framework</h2>
+  <h2>The M.A.S.K. Framework™</h2>
   <p class="lead">A practical way for people and teams to take the mask off and keep performing at a high level.</p>
   <div class="grid mask-grid">
     <div class="card"><div class="mask"><div class="l">M</div></div><h3>Meet Your Truth</h3><p>Get honest about what is happening beneath the performance.</p></div>
@@ -337,10 +365,12 @@
       </div>
       <div>
         <h4>Newsletter</h4>
-        <form class="news" id="newsletter">
-          <input type="email" required placeholder="Your email" aria-label="Email address">
+          <form class="news" id="newsletter" action="https://fernandovelasco.us4.list-manage.com/subscribe/post?u=3419f88c1c9aa50934e69fcc3&amp;id=2e23e5fd0c&amp;f_id=00526aebf0" method="post" target="mc_footer">
+          <input type="email" name="EMAIL" required placeholder="Your email" aria-label="Email address">
+          <input type="text" name="b_3419f88c1c9aa50934e69fcc3_2e23e5fd0c" tabindex="-1" value="" aria-hidden="true" style="position:absolute;left:-5000px">
           <button type="submit">Subscribe</button>
         </form>
+        <iframe name="mc_footer" style="display:none" title="Newsletter sign-up"></iframe>
         <p class="news-note">By subscribing, you agree to receive emails from Fernando Velasco. You can unsubscribe at any time.</p>
       </div>
     </div>
@@ -353,6 +383,24 @@
 
 
 
+<!-- ============ NEWSLETTER POP-UP (posts to Mailchimp) ============ -->
+<div class="nl-pop" id="nlPop" role="dialog" aria-modal="true" aria-labelledby="nlTitle">
+  <div class="nl-card">
+    <button class="nl-x" type="button" aria-label="Close">&times;</button>
+    <div id="nlBody">
+      <h2 id="nlTitle">Join our newsletter</h2>
+      <p>Be the first to hear about Fernando's upcoming events, speaking opportunities and new resources.</p>
+      <form id="nlForm" action="https://fernandovelasco.us4.list-manage.com/subscribe/post?u=3419f88c1c9aa50934e69fcc3&amp;id=2e23e5fd0c&amp;f_id=00526aebf0" method="post" target="mc_news">
+        <input type="text" name="FNAME" placeholder="Name" aria-label="Name" autocomplete="given-name">
+        <input type="email" name="EMAIL" placeholder="Email" aria-label="Email" required autocomplete="email">
+        <div class="nl-trap" aria-hidden="true"><input type="text" name="b_3419f88c1c9aa50934e69fcc3_2e23e5fd0c" tabindex="-1" value=""></div>
+        <button class="nl-go" type="submit">Sign up</button>
+      </form>
+    </div>
+  </div>
+</div>
+<iframe name="mc_news" style="display:none" title="Newsletter sign-up"></iframe>
+
 <script src="script.js"></script>
 
 <script>
@@ -364,6 +412,22 @@ document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',
 const closeLb=()=>{lb.classList.remove('on');box.innerHTML=''};
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-x'))closeLb()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* Newsletter pop-up: shows once, ~4s after arrival */
+(function(){
+  const pop=document.getElementById('nlPop'); if(!pop)return;
+  const KEY='fvNewsletterSeen';
+  let seen=false; try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+  const mark=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+  const close=()=>{pop.classList.remove('on');mark()};
+  if(!seen) setTimeout(()=>{ if(!document.getElementById('lb').classList.contains('on')) pop.classList.add('on'); },4000);
+  pop.addEventListener('click',e=>{if(e.target===pop||e.target.classList.contains('nl-x'))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
+  document.getElementById('nlForm').addEventListener('submit',()=>{
+    mark();
+    setTimeout(()=>{document.getElementById('nlBody').innerHTML='<h2>Thank you!</h2><p>Check your inbox to confirm your subscription.</p>';setTimeout(close,3500)},400);
+  });
+})();
 </script>
 
 </body>

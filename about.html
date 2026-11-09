@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About | Fernando Velasco</title>
+
+<!-- Link preview (shows when the site is shared) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fernando Velasco">
+<meta property="og:title" content="Fernando Velasco | Keynote Speaker">
+<meta property="og:description" content="Fernando Velasco helps leaders, athletes, and organizations break through the pressure to perform and achieve excellence without losing themselves.">
+<meta property="og:image" content="https://fernandovelasco.org/assets/images/uga-audience.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1333">
+<meta property="og:image:alt" content="Fernando Velasco speaking to an audience">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandovelasco.org/assets/images/uga-audience.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -53,8 +66,8 @@
   .image-placeholder{min-height:250px;background:#e5e7eb;border:2px dashed #9ca3af;border-radius:12px;display:grid;place-items:center;color:#6b7280;font-weight:600;text-align:center;padding:20px}
 
   /* stats */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
-  .stat b{display:block;font:900 clamp(2.6rem,6vw,4.4rem)/1 Montserrat,sans-serif;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;align-items:start}
+  .stat b{display:block;font:900 clamp(1.9rem,3vw,2.6rem)/1 Montserrat,sans-serif;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .stat span{display:block;margin-top:8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem;opacity:.85}
 
   /* photo strip */
@@ -79,6 +92,7 @@
   @keyframes photoscroll{to{transform:translateX(-50%)}}
   @media(prefers-reduced-motion:reduce){.photo-track{animation:none}.photo-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
   
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:768px){.grid-2col{grid-template-columns:1fr}.pic::after{display:none}.tilt{transform:none}.stats{grid-template-columns:1fr}}
 </style>
 </head>
@@ -102,7 +116,7 @@
       <div>
         <span class="badge-tag">ABOUT FERNANDO</span>
         <h1 style="font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.1;margin-bottom:24px;font-weight:900">I KNEW HOW TO PERFORM LONG BEFORE I KNEW HOW TO <span class="pop">BE HONEST.</span></h1>
-        <p style="font-size:1.25rem;line-height:1.6;opacity:.9;margin-bottom:28px">Fernando Velasco is a nine-year NFL veteran, TEDx speaker, former NFL Director of Player Engagement, mental health advocate, and founder of the Velasco Family Foundation.</p>
+        <p style="font-size:1.25rem;line-height:1.6;opacity:.9;margin-bottom:28px">Fernando Velasco is a Nine-year NFL veteran, TEDx speaker, former NFL Director of Player Engagement, and mental health advocate who speaks openly about his own diagnosis of bipolar disorder.</p>
         <div style="display:flex;gap:16px;flex-wrap:wrap">
           <button class="btn-gold" data-book>Book Fernando</button>
           <a href="speaking.html" class="btn-teal-outline">View Programs</a>
@@ -116,10 +130,11 @@
 
 <!-- ============ STATS ============ -->
 <section class="sec band" style="padding:56px 0">
-  <div class="wrap" style="max-width:1000px"><div class="stats">
-    <div class="stat fade"><b>Founder</b><span>Velasco Family Foundation</span></div>
-    <div class="stat fade"><b data-count="9">9</b><span>Years in the NFL</span></div>
+  <div class="wrap" style="max-width:1100px"><div class="stats">
+    <div class="stat fade"><b>Former</b><span>NFL Director of Player Engagement</span></div>
+    <div class="stat fade"><b data-count="9">9</b><span>Year NFL veteran</span></div>
     <div class="stat fade"><b>TEDx</b><span>Speaker</span></div>
+    <div class="stat fade"><b>Advocate</b><span>Mental health, speaking openly about his own diagnosis of bipolar disorder.</span></div>
   </div></div>
 </section>
 
@@ -135,7 +150,7 @@
         <p class="lead-p" style="font-size:1.1rem;line-height:1.8;margin-bottom:20px">He kept building. He kept leading. He kept learning. But his understanding of strength began to change.</p>
         <p class="lead-p" style="font-size:1.1rem;line-height:1.8;margin-bottom:20px">Later, during another difficult season, someone asked him a simple question: <em>"Fernando, how are you doing?"</em></p>
         <p class="lead-p" style="font-size:1.1rem;line-height:1.8;margin-bottom:20px">This time, he answered honestly.</p>
-        <p class="lead-p" style="font-size:1.1rem;line-height:1.8;margin-bottom:20px">Fernando does not believe vulnerability means lowering the standard. He believes people perform better and live healthier when truth, help, systems, and identity are treated as strengths.</p>
+        <p class="lead-p" style="font-size:1.1rem;line-height:1.8;margin-bottom:20px">That honest answer opened a door. Since then, Fernando has been public about his own mental health journey, including a bipolar diagnosis. He doesn't share it as a headline. He shares it as proof that you can carry something heavy and still lead, perform and show up for the people who count on you.</p>
         <p style="font-size:1.3rem;font-weight:800;color:var(--teal);margin-top:24px">That belief became the M.A.S.K. Framework™</p>
       </div>
       <div class="stack fade" style="margin-top:56px">
@@ -155,6 +170,7 @@
         <h2 style="font-size:clamp(2rem,3.5vw,2.8rem);margin-bottom:24px;font-weight:800">Why Fernando</h2>
         <p style="font-size:1.15rem;line-height:1.8;opacity:.95;margin-bottom:20px">He has lived high performance and led high performers. He knows the pressure of being on the field and the responsibility of helping others succeed off it.</p>
         <p style="font-size:1.15rem;line-height:1.8;opacity:.95;margin-bottom:20px">His work brings together lived experience, player development, mental health advocacy, and doctoral study in learning and human development.</p>
+        <p style="font-size:1.15rem;line-height:1.8;opacity:.95;margin-bottom:20px">Fernando speaks for anyone who was taught to push through: athletes, leaders, parents. His message is simple. Asking for help is part of high performance, not a break from it.</p>
         <blockquote>"Not from a football field alone. Not from a textbook alone. From years inside high-performance environments, sitting across from people when the cameras were not around."</blockquote>
       </div>
     </div>
@@ -253,10 +269,12 @@
       </div>
       <div>
         <h4>Newsletter</h4>
-        <form class="news" id="newsletter">
-          <input type="email" required placeholder="Your email" aria-label="Email address">
+        <form class="news" id="newsletter" action="https://fernandovelasco.us4.list-manage.com/subscribe/post?u=3419f88c1c9aa50934e69fcc3&amp;id=2e23e5fd0c&amp;f_id=00526aebf0" method="post" target="mc_footer">
+          <input type="email" name="EMAIL" required placeholder="Your email" aria-label="Email address">
+          <input type="text" name="b_3419f88c1c9aa50934e69fcc3_2e23e5fd0c" tabindex="-1" value="" aria-hidden="true" style="position:absolute;left:-5000px">
           <button type="submit">Subscribe</button>
         </form>
+        <iframe name="mc_footer" style="display:none" title="Newsletter sign-up"></iframe>
         <p class="news-note">By subscribing, you agree to receive emails from Fernando Velasco. You can unsubscribe at any time.</p>
       </div>
     </div>
@@ -274,6 +292,11 @@
 /* count-up numbers in the stats row */
 document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;let done=false;
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!done){done=true;let t=0;const s=()=>{t+=n/40;el.textContent=Math.round(Math.min(t,n));if(t<n)requestAnimationFrame(s)};s();o.disconnect()}}).observe(el)});
+</script>
+<script>
+/* Footer newsletter: posts to Mailchimp in the background, then shows a thank-you */
+(function(){const nl=document.getElementById('newsletter');
+if(nl)nl.addEventListener('submit',()=>setTimeout(()=>{nl.outerHTML='<p>Thank you! Check your inbox to confirm your subscription.</p>'},400));})();
 </script>
 </body>
 </html>

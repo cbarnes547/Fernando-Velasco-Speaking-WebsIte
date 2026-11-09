@@ -67,3 +67,25 @@ $(".fade").forEach(e=>io.observe(e));
 // Highlight the nav link that matches the current page (defaults to home.html at the site root)
 const cur=location.pathname.split("/").pop()||"index.html";
 $("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===cur));
+
+/* ===== SPEAKING REEL BUTTON =====
+   Any button or link with the attribute data-play-reel opens the speaking reel in a popup, on any page. */
+(function(){
+  const REEL="https://www.youtube-nocookie.com/embed/4SYgYGl21MA?autoplay=1&rel=0&modestbranding=1";
+  const css=document.createElement("style");
+  css.textContent=".reel-lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}.reel-lb.on{display:flex}.reel-box{width:min(1100px,100%);aspect-ratio:16/9}.reel-box iframe{width:100%;height:100%;border:0;border-radius:12px}.reel-x{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font-size:2.6rem;cursor:pointer;line-height:1}";
+  document.head.appendChild(css);
+  const lb=document.createElement("div");
+  lb.className="reel-lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Speaking reel");
+  lb.innerHTML='<button class="reel-x" aria-label="Close">×</button><div class="reel-box"></div>';
+  document.body.appendChild(lb);
+  const box=lb.querySelector(".reel-box");
+  const close=()=>{lb.classList.remove("on");box.innerHTML=""};
+  document.querySelectorAll("[data-play-reel]").forEach(b=>b.addEventListener("click",e=>{
+    e.preventDefault();
+    box.innerHTML='<iframe src="'+REEL+'" title="Fernando Velasco speaking reel" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
+    lb.classList.add("on");
+  }));
+  lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("reel-x"))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();

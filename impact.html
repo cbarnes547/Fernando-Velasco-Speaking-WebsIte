@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Impact | Fernando Velasco</title>
+
+<!-- Link preview (shows when the site is shared) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fernando Velasco">
+<meta property="og:title" content="Fernando Velasco | Keynote Speaker">
+<meta property="og:description" content="Fernando Velasco helps leaders, athletes, and organizations break through the pressure to perform and achieve excellence without losing themselves.">
+<meta property="og:image" content="https://fernandovelasco.org/assets/images/uga-audience.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1333">
+<meta property="og:image:alt" content="Fernando Velasco speaking to an audience">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fernandovelasco.org/assets/images/uga-audience.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -268,10 +281,12 @@
       </div>
       <div>
         <h4>Newsletter</h4>
-        <form class="news" id="newsletter">
-          <input type="email" required placeholder="Your email" aria-label="Email address">
+        <form class="news" id="newsletter" action="https://fernandovelasco.us4.list-manage.com/subscribe/post?u=3419f88c1c9aa50934e69fcc3&amp;id=2e23e5fd0c&amp;f_id=00526aebf0" method="post" target="mc_footer">
+          <input type="email" name="EMAIL" required placeholder="Your email" aria-label="Email address">
+          <input type="text" name="b_3419f88c1c9aa50934e69fcc3_2e23e5fd0c" tabindex="-1" value="" aria-hidden="true" style="position:absolute;left:-5000px">
           <button type="submit">Subscribe</button>
         </form>
+        <iframe name="mc_footer" style="display:none" title="Newsletter sign-up"></iframe>
         <p class="news-note">By subscribing, you agree to receive emails from Fernando Velasco. You can unsubscribe at any time.</p>
       </div>
     </div>
@@ -300,6 +315,11 @@
   function closeBox(){vbox.classList.remove('on');big.pause();big.removeAttribute('src');big.load();if(loopVid)loopVid.play()}
   vbox.addEventListener('click',e=>{if(e.target===vbox||e.target.classList.contains('vbox-x'))closeBox()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
+</script>
+<script>
+/* Footer newsletter: posts to Mailchimp in the background, then shows a thank-you */
+(function(){const nl=document.getElementById('newsletter');
+if(nl)nl.addEventListener('submit',()=>setTimeout(()=>{nl.outerHTML='<p>Thank you! Check your inbox to confirm your subscription.</p>'},400));})();
 </script>
 </body>
 </html>
