@@ -10,6 +10,8 @@
            If it is a YouTube link, the video plays right on the page (and still opens on YouTube if the player can't load).
            If an episode has a YouTube version, use that link instead of Substack or Apple.
    cta   : (optional) your own button text, for example "Watch"
+   alt   : (optional) a second button, for example the podcast page next to a YouTube video:
+           alt: { label: "Listen", url: "https://..." }
 */
 const MEDIA = [
   {
@@ -39,8 +41,8 @@ const MEDIA = [
     show: "Beyond the Field",
     date: "2024-09",
     type: "podcast",
-    cta: "View episode",
-    url: "https://beyondthefield.substack.com/p/nfl-season-begins-this-week"
+    url: "https://www.youtube.com/watch?v=eygA_xUSgXw",
+    alt: { label: "Listen", url: "https://beyondthefield.substack.com/p/nfl-season-begins-this-week" }
   },
   {
     title: "Former NFL player returns to Jefferson County to inspire students",
@@ -95,7 +97,14 @@ const MEDIA = [
     a.href = m.url; a.target = "_blank"; a.rel = "noopener noreferrer";
     if (yt) a.addEventListener("click", e => { e.preventDefault(); playVideo(yt); });
     a.setAttribute("aria-label", (m.cta || (yt ? "Watch" : CTA[type])) + ": " + m.title);
-    card.appendChild(a);
+    if (m.alt && m.alt.url) {
+      const row = el("div", "media-actions");
+      row.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;margin-top:auto";
+      const b = el("a", "btn o media-btn", (m.alt.label || "Listen") + " →");
+      b.href = m.alt.url; b.target = "_blank"; b.rel = "noopener noreferrer";
+      b.setAttribute("aria-label", (m.alt.label || "Listen") + ": " + m.title);
+      row.appendChild(a); row.appendChild(b); card.appendChild(row);
+    } else card.appendChild(a);
     grid.appendChild(card);
   });
   /* let the page's scroll-in effect pick up the new cards */
