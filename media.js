@@ -7,6 +7,8 @@
    date  : "YYYY-MM" (for example "2027-01"). Leave it out if you don't know it.
    type  : "podcast", "video" or "article" (sets the label and the button word)
    url   : the full link, starting with https://
+           If it is a YouTube link, the video plays right on the page (and still opens on YouTube if the player can't load).
+           If an episode has a YouTube version, use that link instead of Substack or Apple.
    cta   : (optional) your own button text, for example "Watch"
 */
 const MEDIA = [
@@ -58,6 +60,26 @@ const MEDIA = [
   const fmt = d => { const p = (d || "").split("-"); return p.length > 1 && MONTHS[+p[1] - 1] ? MONTHS[+p[1] - 1] + " " + p[0] : (p[0] || ""); };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
+  /* YouTube links play in a pop-up player on this page */
+  const ytId = u => { const r = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/.exec(u || ""); return r ? r[1] : null; };
+  let box, frame;
+  const closeVideo = () => { if (box) { box.classList.remove("on"); frame.src = "about:blank"; } };
+  const playVideo = id => {
+    if (!box) {
+      const st = document.createElement("style");
+      st.textContent = ".media-lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}.media-lb.on{display:flex}.media-lb div{width:min(1100px,100%);aspect-ratio:16/9}.media-lb iframe{width:100%;height:100%;border:0;border-radius:12px}.media-lb button{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font-size:2.6rem;cursor:pointer;line-height:1}";
+      document.head.appendChild(st);
+      box = el("div", "media-lb"); const inner = el("div"); frame = document.createElement("iframe");
+      frame.title = "Video player"; frame.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; frame.allowFullscreen = true;
+      inner.appendChild(frame); const x = el("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", "Close video");
+      box.appendChild(inner); box.appendChild(x); document.body.appendChild(box);
+      box.addEventListener("click", e => { if (e.target === box || e.target === x) closeVideo(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
+    }
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    box.classList.add("on");
+  };
+
   /* newest first; items with no date go last */
   [...MEDIA].sort((a, b) => (b.date || "").localeCompare(a.date || "")).forEach(m => {
     const type = LABEL[m.type] ? m.type : "podcast";
@@ -68,9 +90,11 @@ const MEDIA = [
     card.appendChild(top);
     card.appendChild(el("h3", "media-title", m.title));
     if (m.show) card.appendChild(el("p", "media-show", m.show));
-    const a = el("a", "btn o media-btn", (m.cta || CTA[type]) + " →");
+    const yt = ytId(m.url);
+    const a = el("a", "btn o media-btn", (m.cta || (yt ? "Watch" : CTA[type])) + " →");
     a.href = m.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", (m.cta || CTA[type]) + ": " + m.title);
+    if (yt) a.addEventListener("click", e => { e.preventDefault(); playVideo(yt); });
+    a.setAttribute("aria-label", (m.cta || (yt ? "Watch" : CTA[type])) + ": " + m.title);
     card.appendChild(a);
     grid.appendChild(card);
   });
